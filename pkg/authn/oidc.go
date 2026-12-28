@@ -46,8 +46,8 @@ func NewOIDCAuthenticator(config *OIDCConfig) (*OIDCAuthenticator, error) {
 	// k8s.io/apiserver v0.29 replaced the flat oidc.Options fields with a
 	// structured apiserver.JWTAuthenticator. This mirrors the equivalent
 	// migration upstream in brancz/kube-rbac-proxy v0.18.0, except that
-	// oidc.New only takes a context from k8s.io/apiserver v0.30 onwards.
-	tokenAuthenticator, err := oidc.New(oidc.Options{
+	// oidc.New also takes a context from k8s.io/apiserver v0.30 onwards.
+	tokenAuthenticator, err := oidc.New(context.Background(), oidc.Options{
 		JWTAuthenticator: apiserver.JWTAuthenticator{
 			Issuer: apiserver.Issuer{
 				URL:       config.IssuerURL,
